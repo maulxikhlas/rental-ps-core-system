@@ -1,0 +1,96 @@
+/* MASTER DESIGN - RENTAL PS BANG MAUL */
+:root {
+    --cyan: #66fcf1;
+    --cyan-dim: rgba(102, 252, 241, 0.12);
+    --cyan-glow: rgba(102, 252, 241, 0.35);
+    --surface: #0b0c10;
+    --surface-2: #1f2833;
+    --border: rgba(102, 252, 241, 0.2);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --text-primary: #e6edf3;
+    --text-secondary: #c5c6c7;
+    --green: #45a29e;
+}
+
+body {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* SCANLINE & GRID BACKGROUND */
+body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.3;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 4px);
+}
+
+body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.4;
+    background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* NAVBAR GLASSMORPHISM */
+.navbar {
+    background-color: rgba(31, 40, 51, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cyan);
+    z-index: 100;
+}
+
+/* CARDS GLASSMORPHISM */
+.stat-card, .table-card {
+    background: rgba(31, 40, 51, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 25px var(--cyan-glow);
+}
+
+/* TYPOGRAPHY */
+.heading-cyber {
+    font-family: 'Oxanium', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--cyan);
+    text-shadow: 0 0 15px var(--cyan-glow);
+}
+
+/* BUTTONS */
+.btn-neon {
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: transparent;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-neon:hover {
+    background: var(--cyan);
+    color: var(--surface);
+    box-shadow: 0 0 20px var(--cyan);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-up { animation: fadeUp 0.6s ease both; }
